@@ -1,7 +1,6 @@
 package rotting_oranges;
 
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.*;
 
 public class RottingOranges {
     public int orangesRotting(int[][] grid) {
