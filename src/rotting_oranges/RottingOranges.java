@@ -7,14 +7,14 @@ public class RottingOranges {
         int rowCount = grid.length;
         int columnCount = grid[0].length;
         Queue<int[]> queue = new LinkedList<>();
-        int newCount = 0;
+        int freshCount = 0;
 
         for (int row = 0; row < rowCount; row++) {
             for (int column = 0; column < columnCount; column++) {
                 if (grid[row][column] == 2) {
                     queue.add(new int[]{row, column});
                 } else if (grid[row][column] == 1) {
-                    newCount++;
+                    freshCount++;
                 }
             }
         }
@@ -22,7 +22,7 @@ public class RottingOranges {
         int minutes = 0;
         int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
-        while (!queue.isEmpty() && newCount > 0) {
+        while (!queue.isEmpty() && freshCount > 0) {
             int levelSize = queue.size();
             for (int i = 0; i < levelSize; i++) {
                 int[] current = queue.poll();
@@ -33,7 +33,7 @@ public class RottingOranges {
                             && adjRow < rowCount && adjColumn < columnCount
                             && grid[adjRow][adjColumn] == 1) {
                         grid[adjRow][adjColumn] = 2;
-                        newCount--;
+                        freshCount--;
                         queue.add(new int[]{adjRow, adjColumn});
                     }
                 }
@@ -41,7 +41,7 @@ public class RottingOranges {
             minutes++;
         }
 
-        if (newCount == 0) {
+        if (freshCount == 0) {
             return minutes;
         } else {
             return -1;
