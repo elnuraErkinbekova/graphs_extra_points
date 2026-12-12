@@ -24,4 +24,25 @@ public class NumberOfIslands {
         dfs(grid, row, column + 1);
         dfs(grid, row, column - 1);
     }
+
+    public static void main(String[] args) {
+        NumberOfIslands solution = new NumberOfIslands();
+
+        char[][] multiple = {
+                {'1', '1', '0', '0'},
+                {'1', '0', '0', '1'},
+                {'0', '0', '1', '1'},
+                {'0', '1', '0', '0'}
+        };
+        char[][] allWater = {{'0', '0', '0'}, {'0', '0', '0'}};
+        char[][] oneIsland = {{'1', '1', '1'}, {'1', '1', '1'}};
+        char[][] diagonal = {{'1', '0'}, {'0', '1'}};
+        char[][] oneCell = {{'1'}};
+
+        System.out.println(solution.numIslands(multiple));
+        System.out.println(solution.numIslands(allWater));
+        System.out.println(solution.numIslands(oneIsland));
+        System.out.println(solution.numIslands(diagonal));
+        System.out.println(solution.numIslands(oneCell));
+    }
 }
